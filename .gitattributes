@@ -1,0 +1,7 @@
+# Mark .terraform directories as binary to avoid accidental text processing
+envs/**/.terraform/** -text
+**/.terraform/** -text
+
+# Prevent exported archives from including terraform local directories
+envs/**/.terraform/** export-ignore
+**/.terraform/** export-ignore

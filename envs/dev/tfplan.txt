@@ -1,0 +1,275 @@
+data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Read complete after 0s [id=360428799365]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.iam.aws_iam_instance_profile.eb_instance_profile will be created
+  + resource "aws_iam_instance_profile" "eb_instance_profile" {
+      + arn         = (known after apply)
+      + create_date = (known after apply)
+      + id          = (known after apply)
+      + name        = "dev-eb-instance-profile"
+      + name_prefix = (known after apply)
+      + path        = "/"
+      + role        = "dev-eb-ec2-role"
+      + tags        = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+      + unique_id   = (known after apply)
+    }
+
+  # module.iam.aws_iam_policy.cloudwatch_logs will be created
+  + resource "aws_iam_policy" "cloudwatch_logs" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + description      = "Policy for writing logs to CloudWatch"
+      + id               = (known after apply)
+      + name             = "dev-cloudwatch-logs-policy"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "logs:CreateLogGroup",
+                          + "logs:CreateLogStream",
+                          + "logs:PutLogEvents",
+                          + "logs:DescribeLogStreams",
+                          + "logs:DescribeLogGroups",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:logs:us-east-1:360428799365:log-group:/dev/*:*",
+                        ]
+                      + Sid      = "CloudWatchLogsAccess"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + policy_id        = (known after apply)
+      + tags             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+    }
+
+  # module.iam.aws_iam_policy.ssm_policy will be created
+  + resource "aws_iam_policy" "ssm_policy" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + description      = "Policy for reading secrets from SSM Parameter Store"
+      + id               = (known after apply)
+      + name             = "dev-eb-ssm-policy"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action   = [
+                          + "ssm:GetParameter",
+                          + "ssm:GetParameters",
+                          + "ssm:GetParametersByPath",
+                        ]
+                      + Effect   = "Allow"
+                      + Resource = [
+                          + "arn:aws:ssm:us-east-1:360428799365:parameter/clientvault/dev/*",
+                        ]
+                      + Sid      = "SSMParameterAccess"
+                    },
+                  + {
+                      + Action    = [
+                          + "ssm:DescribeParameters",
+                        ]
+                      + Condition = {
+                          + StringEquals = {
+                              + "ssm:ResourceTag/Environment" = "dev"
+                            }
+                        }
+                      + Effect    = "Allow"
+                      + Resource  = "*"
+                      + Sid       = "SSMDescribe"
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + policy_id        = (known after apply)
+      + tags             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+    }
+
+  # module.iam.aws_iam_role.eb_ec2_role will be created
+  + resource "aws_iam_role" "eb_ec2_role" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "dev-eb-ec2-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Name"        = "dev-eb-ec2-role"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Name"        = "dev-eb-ec2-role"
+          + "Project"     = "ClientVault"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role.eb_service_role will be created
+  + resource "aws_iam_role" "eb_service_role" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "elasticbeanstalk.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "dev-eb-service-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Name"        = "dev-eb-service-role"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Name"        = "dev-eb-service-role"
+          + "Project"     = "ClientVault"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.cloudwatch_logs will be created
+  + resource "aws_iam_role_policy_attachment" "cloudwatch_logs" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "dev-eb-ec2-role"
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.eb_service_health will be created
+  + resource "aws_iam_role_policy_attachment" "eb_service_health" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AWSElasticBeanstalkEnhancedHealth"
+      + role       = "dev-eb-service-role"
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.eb_service_managed_updates will be created
+  + resource "aws_iam_role_policy_attachment" "eb_service_managed_updates" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AWSElasticBeanstalkManagedUpdatesCustomerRolePolicy"
+      + role       = "dev-eb-service-role"
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.eb_web_tier will be created
+  + resource "aws_iam_role_policy_attachment" "eb_web_tier" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AWSElasticBeanstalkWebTier"
+      + role       = "dev-eb-ec2-role"
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.eb_worker_tier[0] will be created
+  + resource "aws_iam_role_policy_attachment" "eb_worker_tier" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/AWSElasticBeanstalkWorkerTier"
+      + role       = "dev-eb-ec2-role"
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.ssm_policy_attachment will be created
+  + resource "aws_iam_role_policy_attachment" "ssm_policy_attachment" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "dev-eb-ec2-role"
+    }
+
+Plan: 11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + eb_instance_profile_name = "dev-eb-instance-profile"
+  + eb_service_role_arn      = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...

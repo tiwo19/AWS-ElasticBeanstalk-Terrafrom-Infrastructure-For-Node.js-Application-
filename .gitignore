@@ -1,0 +1,16 @@
+# Ignore Terraform state and provider binaries
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.*
+envs/**/.terraform/
+
+# Ignore local env files
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/

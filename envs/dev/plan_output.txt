@@ -1,0 +1,1579 @@
+module.vpc.data.aws_availability_zones.available: Reading...
+module.iam.aws_iam_role.eb_ec2_role: Refreshing state... [id=dev-eb-ec2-role]
+data.aws_caller_identity.current: Reading...
+module.iam.aws_iam_role.eb_service_role: Refreshing state... [id=dev-eb-service-role]
+data.aws_caller_identity.current: Read complete after 0s [id=360428799365]
+module.iam.aws_iam_policy.ssm_policy: Refreshing state... [id=arn:aws:iam::360428799365:policy/dev-eb-ssm-policy]
+module.iam.aws_iam_policy.cloudwatch_logs: Refreshing state... [id=arn:aws:iam::360428799365:policy/dev-cloudwatch-logs-policy]
+module.vpc.data.aws_availability_zones.available: Read complete after 6s [id=us-east-1]
+module.iam.aws_iam_role_policy_attachment.ssm_policy_attachment: Refreshing state... [id=dev-eb-ec2-role/arn:aws:iam::360428799365:policy/dev-eb-ssm-policy]
+module.iam.aws_iam_instance_profile.eb_instance_profile: Refreshing state... [id=dev-eb-instance-profile]
+module.iam.aws_iam_role_policy_attachment.cloudwatch_logs: Refreshing state... [id=dev-eb-ec2-role/arn:aws:iam::360428799365:policy/dev-cloudwatch-logs-policy]
+module.iam.aws_iam_role_policy_attachment.eb_worker_tier[0]: Refreshing state... [id=dev-eb-ec2-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkWorkerTier]
+module.iam.aws_iam_role_policy_attachment.eb_web_tier: Refreshing state... [id=dev-eb-ec2-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkWebTier]
+module.iam.aws_iam_role_policy_attachment.eb_service_health: Refreshing state... [id=dev-eb-service-role/arn:aws:iam::aws:policy/service-role/AWSElasticBeanstalkEnhancedHealth]
+module.iam.aws_iam_role_policy_attachment.eb_service_managed_updates: Refreshing state... [id=dev-eb-service-role/arn:aws:iam::aws:policy/AWSElasticBeanstalkManagedUpdatesCustomerRolePolicy]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.eb.aws_elastic_beanstalk_application.app will be created
+  + resource "aws_elastic_beanstalk_application" "app" {
+      + arn         = (known after apply)
+      + description = "clientvault application managed by Terraform"
+      + id          = (known after apply)
+      + name        = "clientvault-app"
+      + tags        = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "eb-environment"
+          + "Name"        = "clientvault-app"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "eb-environment"
+          + "Name"        = "clientvault-app"
+          + "Project"     = "ClientVault"
+        }
+
+      + appversion_lifecycle {
+          + delete_source_from_s3 = true
+          + max_count             = 50
+          + service_role          = "arn:aws:iam::360428799365:role/dev-eb-service-role"
+        }
+    }
+
+  # module.eb.aws_elastic_beanstalk_environment.env will be created
+  + resource "aws_elastic_beanstalk_environment" "env" {
+      + all_settings           = (known after apply)
+      + application            = "clientvault-app"
+      + arn                    = (known after apply)
+      + autoscaling_groups     = (known after apply)
+      + cname                  = (known after apply)
+      + cname_prefix           = (known after apply)
+      + endpoint_url           = (known after apply)
+      + id                     = (known after apply)
+      + instances              = (known after apply)
+      + launch_configurations  = (known after apply)
+      + load_balancers         = (known after apply)
+      + name                   = "clientvault-dev"
+      + platform_arn           = (known after apply)
+      + queues                 = (known after apply)
+      + solution_stack_name    = "64bit Amazon Linux 2023 v6.3.1 running Node.js 20"
+      + tags                   = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "eb-environment"
+          + "Name"        = "clientvault-dev"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "eb-environment"
+          + "Name"        = "clientvault-dev"
+          + "Project"     = "ClientVault"
+        }
+      + tier                   = "WebServer"
+      + triggers               = (known after apply)
+      + version_label          = (known after apply)
+      + wait_for_ready_timeout = "20m"
+
+      + setting (known after apply)
+    }
+
+  # module.iam.aws_iam_policy.s3_access[0] will be created
+  + resource "aws_iam_policy" "s3_access" {
+      + arn              = (known after apply)
+      + attachment_count = (known after apply)
+      + description      = "Policy for accessing specific S3 buckets from EC2 instances"
+      + id               = (known after apply)
+      + name             = "dev-s3-access-policy"
+      + name_prefix      = (known after apply)
+      + path             = "/"
+      + policy           = (known after apply)
+      + policy_id        = (known after apply)
+      + tags             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "iam"
+          + "Project"     = "ClientVault"
+        }
+    }
+
+  # module.iam.aws_iam_policy.ssm_policy will be updated in-place
+  ~ resource "aws_iam_policy" "ssm_policy" {
+        id               = "arn:aws:iam::360428799365:policy/dev-eb-ssm-policy"
+        name             = "dev-eb-ssm-policy"
+      ~ policy           = jsonencode(
+          ~ {
+              ~ Statement = [
+                  ~ {
+                      ~ Resource = [
+                          ~ "arn:aws:ssm:us-east-1:360428799365:parameter/clientvault/dev/*" -> "arn:aws:ssm:us-east-1:360428799365:parameter/dev/*",
+                        ]
+                        # (3 unchanged attributes hidden)
+                    },
+                    {
+                        Action    = [
+                            "ssm:DescribeParameters",
+                        ]
+                        Condition = {
+                            StringEquals = {
+                                "ssm:ResourceTag/Environment" = "dev"
+                            }
+                        }
+                        Effect    = "Allow"
+                        Resource  = "*"
+                        Sid       = "SSMDescribe"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        tags             = {
+            "Environment" = "dev"
+            "ManagedBy"   = "terraform"
+            "Module"      = "iam"
+            "Project"     = "ClientVault"
+        }
+        # (7 unchanged attributes hidden)
+    }
+
+  # module.iam.aws_iam_role_policy_attachment.s3_access[0] will be created
+  + resource "aws_iam_role_policy_attachment" "s3_access" {
+      + id         = (known after apply)
+      + policy_arn = (known after apply)
+      + role       = "dev-eb-ec2-role"
+    }
+
+  # module.rds.aws_db_instance.postgres will be created
+  + resource "aws_db_instance" "postgres" {
+      + address                               = (known after apply)
+      + allocated_storage                     = 100
+      + apply_immediately                     = true
+      + arn                                   = (known after apply)
+      + auto_minor_version_upgrade            = true
+      + availability_zone                     = (known after apply)
+      + backup_retention_period               = 7
+      + backup_target                         = (known after apply)
+      + backup_window                         = "03:00-04:00"
+      + ca_cert_identifier                    = (known after apply)
+      + character_set_name                    = (known after apply)
+      + copy_tags_to_snapshot                 = true
+      + database_insights_mode                = (known after apply)
+      + db_name                               = "clientvault"
+      + db_subnet_group_name                  = "dev-db-subnet-group"
+      + dedicated_log_volume                  = false
+      + delete_automated_backups              = true
+      + deletion_protection                   = false
+      + domain_fqdn                           = (known after apply)
+      + enabled_cloudwatch_logs_exports       = [
+          + "postgresql",
+          + "upgrade",
+        ]
+      + endpoint                              = (known after apply)
+      + engine                                = "postgres"
+      + engine_lifecycle_support              = (known after apply)
+      + engine_version                        = "16.4"
+      + engine_version_actual                 = (known after apply)
+      + hosted_zone_id                        = (known after apply)
+      + iam_database_authentication_enabled   = false
+      + id                                    = (known after apply)
+      + identifier                            = "clientvault-dev-postgres"
+      + identifier_prefix                     = (known after apply)
+      + instance_class                        = "db.t3.medium"
+      + iops                                  = (known after apply)
+      + kms_key_id                            = (known after apply)
+      + latest_restorable_time                = (known after apply)
+      + license_model                         = (known after apply)
+      + listener_endpoint                     = (known after apply)
+      + maintenance_window                    = "sun:04:00-sun:05:00"
+      + master_user_secret                    = (known after apply)
+      + master_user_secret_kms_key_id         = (known after apply)
+      + max_allocated_storage                 = 200
+      + monitoring_interval                   = 60
+      + monitoring_role_arn                   = (known after apply)
+      + multi_az                              = false
+      + nchar_character_set_name              = (known after apply)
+      + network_type                          = (known after apply)
+      + option_group_name                     = (known after apply)
+      + parameter_group_name                  = "dev-postgres164-params"
+      + password                              = (sensitive value)
+      + password_wo                           = (write-only attribute)
+      + performance_insights_enabled          = true
+      + performance_insights_kms_key_id       = (known after apply)
+      + performance_insights_retention_period = 7
+      + port                                  = 5432
+      + publicly_accessible                   = false
+      + replica_mode                          = (known after apply)
+      + replicas                              = (known after apply)
+      + resource_id                           = (known after apply)
+      + skip_final_snapshot                   = true
+      + snapshot_identifier                   = (known after apply)
+      + status                                = (known after apply)
+      + storage_encrypted                     = true
+      + storage_throughput                    = (known after apply)
+      + storage_type                          = "gp3"
+      + tags                                  = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Name"        = "clientvault-dev-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Name"        = "clientvault-dev-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + timezone                              = (known after apply)
+      + username                              = "dbadmin"
+      + vpc_security_group_ids                = (known after apply)
+    }
+
+  # module.rds.aws_db_parameter_group.postgres will be created
+  + resource "aws_db_parameter_group" "postgres" {
+      + arn          = (known after apply)
+      + description  = "Custom parameter group for dev PostgreSQL 16.4"
+      + family       = "postgres16"
+      + id           = (known after apply)
+      + name         = "dev-postgres164-params"
+      + name_prefix  = (known after apply)
+      + skip_destroy = false
+      + tags         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "effective_cache_size"
+          + value        = "{DBInstanceClassMemory*3/4}"
+        }
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "log_min_duration_statement"
+          + value        = "1000"
+        }
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "log_statement"
+          + value        = "ddl"
+        }
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "max_connections"
+          + value        = "100"
+        }
+      + parameter {
+          + apply_method = "immediate"
+          + name         = "random_page_cost"
+          + value        = "1.1"
+        }
+      + parameter {
+          + apply_method = "pending-reboot"
+          + name         = "shared_buffers"
+          + value        = "{DBInstanceClassMemory/4}"
+        }
+    }
+
+  # module.rds.aws_iam_role.rds_monitoring[0] will be created
+  + resource "aws_iam_role" "rds_monitoring" {
+      + arn                   = (known after apply)
+      + assume_role_policy    = jsonencode(
+            {
+              + Statement = [
+                  + {
+                      + Action    = "sts:AssumeRole"
+                      + Effect    = "Allow"
+                      + Principal = {
+                          + Service = "monitoring.rds.amazonaws.com"
+                        }
+                    },
+                ]
+              + Version   = "2012-10-17"
+            }
+        )
+      + create_date           = (known after apply)
+      + force_detach_policies = false
+      + id                    = (known after apply)
+      + managed_policy_arns   = (known after apply)
+      + max_session_duration  = 3600
+      + name                  = "dev-rds-monitoring-role"
+      + name_prefix           = (known after apply)
+      + path                  = "/"
+      + tags                  = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + unique_id             = (known after apply)
+
+      + inline_policy (known after apply)
+    }
+
+  # module.rds.aws_iam_role_policy_attachment.rds_monitoring[0] will be created
+  + resource "aws_iam_role_policy_attachment" "rds_monitoring" {
+      + id         = (known after apply)
+      + policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole"
+      + role       = "dev-rds-monitoring-role"
+    }
+
+  # module.rds.aws_ssm_parameter.db_connection_string will be created
+  + resource "aws_ssm_parameter" "db_connection_string" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Database connection string for clientvault-dev-postgres"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/dev/database/connection_string"
+      + tags           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tier           = (known after apply)
+      + type           = "SecureString"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.aws_ssm_parameter.db_host will be created
+  + resource "aws_ssm_parameter" "db_host" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Database host for clientvault-dev-postgres"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/dev/database/host"
+      + tags           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.aws_ssm_parameter.db_name will be created
+  + resource "aws_ssm_parameter" "db_name" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Database name for clientvault-dev-postgres"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/dev/database/name"
+      + tags           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.aws_ssm_parameter.db_password will be created
+  + resource "aws_ssm_parameter" "db_password" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Master password for clientvault-dev-postgres"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/dev/database/master_password"
+      + tags           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tier           = (known after apply)
+      + type           = "SecureString"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.aws_ssm_parameter.db_port will be created
+  + resource "aws_ssm_parameter" "db_port" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Database port for clientvault-dev-postgres"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/dev/database/port"
+      + tags           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.aws_ssm_parameter.db_username will be created
+  + resource "aws_ssm_parameter" "db_username" {
+      + arn            = (known after apply)
+      + data_type      = (known after apply)
+      + description    = "Database master username for clientvault-dev-postgres"
+      + has_value_wo   = (known after apply)
+      + id             = (known after apply)
+      + insecure_value = (known after apply)
+      + key_id         = (known after apply)
+      + name           = "/dev/database/username"
+      + tags           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "rds-postgres"
+          + "Project"     = "ClientVault"
+        }
+      + tier           = (known after apply)
+      + type           = "String"
+      + value          = (sensitive value)
+      + value_wo       = (write-only attribute)
+      + version        = (known after apply)
+    }
+
+  # module.rds.random_password.master_password will be created
+  + resource "random_password" "master_password" {
+      + bcrypt_hash      = (sensitive value)
+      + id               = (known after apply)
+      + length           = 32
+      + lower            = true
+      + min_lower        = 0
+      + min_numeric      = 0
+      + min_special      = 0
+      + min_upper        = 0
+      + number           = true
+      + numeric          = true
+      + override_special = "!#$%&*()-_=+[]{}<>:?"
+      + result           = (sensitive value)
+      + special          = true
+      + upper            = true
+    }
+
+  # module.s3.aws_s3_bucket.documents will be created
+  + resource "aws_s3_bucket" "documents" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "clientvault-dev-documents"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "s3-frontend"
+          + "Name"        = "clientvault-dev-documents"
+          + "Project"     = "ClientVault"
+          + "Purpose"     = "document-storage"
+        }
+      + tags_all                    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "s3-frontend"
+          + "Name"        = "clientvault-dev-documents"
+          + "Project"     = "ClientVault"
+          + "Purpose"     = "document-storage"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.s3.aws_s3_bucket.frontend will be created
+  + resource "aws_s3_bucket" "frontend" {
+      + acceleration_status         = (known after apply)
+      + acl                         = (known after apply)
+      + arn                         = (known after apply)
+      + bucket                      = "clientvault-dev-frontend"
+      + bucket_domain_name          = (known after apply)
+      + bucket_prefix               = (known after apply)
+      + bucket_regional_domain_name = (known after apply)
+      + force_destroy               = false
+      + hosted_zone_id              = (known after apply)
+      + id                          = (known after apply)
+      + object_lock_enabled         = (known after apply)
+      + policy                      = (known after apply)
+      + region                      = (known after apply)
+      + request_payer               = (known after apply)
+      + tags                        = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "s3-frontend"
+          + "Name"        = "clientvault-dev-frontend"
+          + "Project"     = "ClientVault"
+          + "Purpose"     = "frontend-static-assets"
+        }
+      + tags_all                    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "s3-frontend"
+          + "Name"        = "clientvault-dev-frontend"
+          + "Project"     = "ClientVault"
+          + "Purpose"     = "frontend-static-assets"
+        }
+      + website_domain              = (known after apply)
+      + website_endpoint            = (known after apply)
+
+      + cors_rule (known after apply)
+
+      + grant (known after apply)
+
+      + lifecycle_rule (known after apply)
+
+      + logging (known after apply)
+
+      + object_lock_configuration (known after apply)
+
+      + replication_configuration (known after apply)
+
+      + server_side_encryption_configuration (known after apply)
+
+      + versioning (known after apply)
+
+      + website (known after apply)
+    }
+
+  # module.s3.aws_s3_bucket_cors_configuration.frontend will be created
+  + resource "aws_s3_bucket_cors_configuration" "frontend" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + cors_rule {
+          + allowed_headers = [
+              + "*",
+            ]
+          + allowed_methods = [
+              + "GET",
+              + "HEAD",
+            ]
+          + allowed_origins = [
+              + "*",
+            ]
+          + expose_headers  = [
+              + "Cache-Control",
+              + "Content-Length",
+              + "Content-Type",
+              + "ETag",
+              + "Last-Modified",
+            ]
+          + id              = "frontend-cors-rule"
+          + max_age_seconds = 86400
+        }
+    }
+
+  # module.s3.aws_s3_bucket_lifecycle_configuration.documents will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "documents" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "manage-document-versions"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 90
+            }
+
+          + noncurrent_version_transition {
+              + noncurrent_days = 30
+              + storage_class   = "STANDARD_IA"
+            }
+        }
+      + rule {
+          + id     = "intelligent-tiering"
+          + status = "Disabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + transition {
+              + days          = 90
+              + storage_class = "INTELLIGENT_TIERING"
+            }
+        }
+    }
+
+  # module.s3.aws_s3_bucket_lifecycle_configuration.frontend will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "frontend" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "cleanup-old-versions"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + abort_incomplete_multipart_upload {
+              + days_after_initiation = 7
+            }
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 30
+            }
+        }
+    }
+
+  # module.s3.aws_s3_bucket_policy.documents[0] will be created
+  + resource "aws_s3_bucket_policy" "documents" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+    }
+
+  # module.s3.aws_s3_bucket_public_access_block.documents will be created
+  + resource "aws_s3_bucket_public_access_block" "documents" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.s3.aws_s3_bucket_public_access_block.frontend will be created
+  + resource "aws_s3_bucket_public_access_block" "frontend" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # module.s3.aws_s3_bucket_server_side_encryption_configuration.documents will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "documents" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + bucket_key_enabled = true
+
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.s3.aws_s3_bucket_server_side_encryption_configuration.frontend will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "frontend" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + bucket_key_enabled = true
+
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "AES256"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # module.s3.aws_s3_bucket_versioning.documents will be created
+  + resource "aws_s3_bucket_versioning" "documents" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.s3.aws_s3_bucket_versioning.frontend will be created
+  + resource "aws_s3_bucket_versioning" "frontend" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # module.s3.aws_s3_bucket_website_configuration.frontend will be created
+  + resource "aws_s3_bucket_website_configuration" "frontend" {
+      + bucket           = (known after apply)
+      + id               = (known after apply)
+      + routing_rules    = (known after apply)
+      + website_domain   = (known after apply)
+      + website_endpoint = (known after apply)
+
+      + error_document {
+          + key = "index.html"
+        }
+
+      + index_document {
+          + suffix = "index.html"
+        }
+
+      + routing_rule (known after apply)
+    }
+
+  # module.vpc.aws_db_subnet_group.database will be created
+  + resource "aws_db_subnet_group" "database" {
+      + arn                     = (known after apply)
+      + description             = "Database subnet group for dev"
+      + id                      = (known after apply)
+      + name                    = "dev-db-subnet-group"
+      + name_prefix             = (known after apply)
+      + subnet_ids              = (known after apply)
+      + supported_network_types = (known after apply)
+      + tags                    = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-db-subnet-group"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all                = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-db-subnet-group"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id                  = (known after apply)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be created
+  + resource "aws_eip" "nat" {
+      + allocation_id        = (known after apply)
+      + arn                  = (known after apply)
+      + association_id       = (known after apply)
+      + carrier_ip           = (known after apply)
+      + customer_owned_ip    = (known after apply)
+      + domain               = "vpc"
+      + id                   = (known after apply)
+      + instance             = (known after apply)
+      + ipam_pool_id         = (known after apply)
+      + network_border_group = (known after apply)
+      + network_interface    = (known after apply)
+      + private_dns          = (known after apply)
+      + private_ip           = (known after apply)
+      + ptr_record           = (known after apply)
+      + public_dns           = (known after apply)
+      + public_ip            = (known after apply)
+      + public_ipv4_pool     = (known after apply)
+      + tags                 = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-nat-eip-1"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-nat-eip-1"
+          + "Project"     = "ClientVault"
+        }
+      + vpc                  = (known after apply)
+    }
+
+  # module.vpc.aws_internet_gateway.main will be created
+  + resource "aws_internet_gateway" "main" {
+      + arn      = (known after apply)
+      + id       = (known after apply)
+      + owner_id = (known after apply)
+      + tags     = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-igw"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-igw"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id   = (known after apply)
+    }
+
+  # module.vpc.aws_nat_gateway.main[0] will be created
+  + resource "aws_nat_gateway" "main" {
+      + allocation_id                      = (known after apply)
+      + association_id                     = (known after apply)
+      + connectivity_type                  = "public"
+      + id                                 = (known after apply)
+      + network_interface_id               = (known after apply)
+      + private_ip                         = (known after apply)
+      + public_ip                          = (known after apply)
+      + secondary_private_ip_address_count = (known after apply)
+      + secondary_private_ip_addresses     = (known after apply)
+      + subnet_id                          = (known after apply)
+      + tags                               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-nat-1"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-nat-1"
+          + "Project"     = "ClientVault"
+        }
+    }
+
+  # module.vpc.aws_route.private_nat[0] will be created
+  + resource "aws_route" "private_nat" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + nat_gateway_id         = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # module.vpc.aws_route.public_internet will be created
+  + resource "aws_route" "public_internet" {
+      + destination_cidr_block = "0.0.0.0/0"
+      + gateway_id             = (known after apply)
+      + id                     = (known after apply)
+      + instance_id            = (known after apply)
+      + instance_owner_id      = (known after apply)
+      + network_interface_id   = (known after apply)
+      + origin                 = (known after apply)
+      + route_table_id         = (known after apply)
+      + state                  = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.database will be created
+  + resource "aws_route_table" "database" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-database-rt"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-database-rt"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.private[0] will be created
+  + resource "aws_route_table" "private" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-private-rt"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-private-rt"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table.public will be created
+  + resource "aws_route_table" "public" {
+      + arn              = (known after apply)
+      + id               = (known after apply)
+      + owner_id         = (known after apply)
+      + propagating_vgws = (known after apply)
+      + route            = (known after apply)
+      + tags             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-public-rt"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all         = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-public-rt"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id           = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.database[0] will be created
+  + resource "aws_route_table_association" "database" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.database[1] will be created
+  + resource "aws_route_table_association" "database" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be created
+  + resource "aws_route_table_association" "private" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + route_table_id = (known after apply)
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_security_group.alb will be created
+  + resource "aws_security_group" "alb" {
+      + arn                    = (known after apply)
+      + description            = "Security group for Application Load Balancer"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "All outbound traffic"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "HTTP from anywhere"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 80
+            },
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "HTTPS from anywhere"
+              + from_port        = 443
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 443
+            },
+        ]
+      + name                   = "dev-alb-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-alb-sg"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-alb-sg"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_security_group.application will be created
+  + resource "aws_security_group" "application" {
+      + arn                    = (known after apply)
+      + description            = "Security group for application instances"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "All outbound traffic"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "App port from ALB"
+              + from_port        = 8080
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 8080
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "HTTP from ALB"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 80
+            },
+          + {
+              + cidr_blocks      = []
+              + description      = "SSH access"
+              + from_port        = 22
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 22
+            },
+        ]
+      + name                   = "dev-app-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-app-sg"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-app-sg"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_security_group.database will be created
+  + resource "aws_security_group" "database" {
+      + arn                    = (known after apply)
+      + description            = "Security group for RDS database"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "All outbound traffic"
+              + from_port        = 0
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "-1"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 0
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = []
+              + description      = "PostgreSQL from application"
+              + from_port        = 5432
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = (known after apply)
+              + self             = false
+              + to_port          = 5432
+            },
+        ]
+      + name                   = "dev-db-sg"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-db-sg"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all               = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-db-sg"
+          + "Project"     = "ClientVault"
+        }
+      + vpc_id                 = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.database[0] will be created
+  + resource "aws_subnet" "database" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.20.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-database-us-east-1a"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "database"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-database-us-east-1a"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "database"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.database[1] will be created
+  + resource "aws_subnet" "database" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.21.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-database-us-east-1b"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "database"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-database-us-east-1b"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "database"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.10.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-private-us-east-1a"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "private"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-private-us-east-1a"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "private"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be created
+  + resource "aws_subnet" "private" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.11.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-private-us-east-1b"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "private"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-private-us-east-1b"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "private"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1a"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.1.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-public-us-east-1a"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-public-us-east-1a"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1b"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.0.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + tags                                           = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-public-us-east-1b"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "public"
+        }
+      + tags_all                                       = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-public-us-east-1b"
+          + "Project"     = "ClientVault"
+          + "Tier"        = "public"
+        }
+      + vpc_id                                         = (known after apply)
+    }
+
+  # module.vpc.aws_vpc.main will be created
+  + resource "aws_vpc" "main" {
+      + arn                                  = (known after apply)
+      + cidr_block                           = "10.0.0.0/16"
+      + default_network_acl_id               = (known after apply)
+      + default_route_table_id               = (known after apply)
+      + default_security_group_id            = (known after apply)
+      + dhcp_options_id                      = (known after apply)
+      + enable_dns_hostnames                 = true
+      + enable_dns_support                   = true
+      + enable_network_address_usage_metrics = (known after apply)
+      + id                                   = (known after apply)
+      + instance_tenancy                     = "default"
+      + ipv6_association_id                  = (known after apply)
+      + ipv6_cidr_block                      = (known after apply)
+      + ipv6_cidr_block_network_border_group = (known after apply)
+      + main_route_table_id                  = (known after apply)
+      + owner_id                             = (known after apply)
+      + tags                                 = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-vpc"
+          + "Project"     = "ClientVault"
+        }
+      + tags_all                             = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "terraform"
+          + "Module"      = "vpc"
+          + "Name"        = "dev-vpc"
+          + "Project"     = "ClientVault"
+        }
+    }
+
+Plan: 53 to add, 1 to change, 0 to destroy.
+
+Changes to Outputs:
+  + alb_security_group_id         = (known after apply)
+  + app_security_group_id         = (known after apply)
+  + db_address                    = (known after apply)
+  + db_endpoint                   = (known after apply)
+  + db_instance_resource_id       = (known after apply)
+  + db_name                       = "clientvault"
+  + db_port                       = 5432
+  + documents_bucket_name         = "clientvault-dev-documents"
+  + eb_application_name           = "clientvault-app"
+  + eb_environment_cname          = (known after apply)
+  + eb_environment_name           = "clientvault-dev"
+  + eb_environment_url            = (known after apply)
+  + eb_health_check_url           = (known after apply)
+  + elastic_beanstalk_config      = (sensitive value)
+  + frontend_bucket_name          = "clientvault-dev-frontend"
+  + frontend_website_endpoint     = (known after apply)
+  + private_subnet_ids            = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + public_subnet_ids             = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + ssm_db_connection_string_path = "/dev/database/connection_string"
+  + ssm_db_password_path          = "/dev/database/master_password"
+  + vpc_id                        = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+Releasing state lock. This may take a few moments...
