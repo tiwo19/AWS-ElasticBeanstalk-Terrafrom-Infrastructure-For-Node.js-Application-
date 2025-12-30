@@ -1,6 +1,8 @@
 # Infrastructure as Code
 
-This directory contains Terraform configurations for provisioning and managing infrastructure.
+This directory contains Terraform configurations for provisioning and managing infrastructurefor the application when hosted on AWS.
+
+The goal is to provide a **repeatable, secure, and scalable setup** for deploying the React frontend, Node.js backend, and PostgreSQL database across multiple environments.
 
 ## Directory Structure
 
